@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101323">
+  <title>Adivinha o Nome | Jogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Adivinha o Nome - início">
+        <span class="brand-icon">?</span>
+        <span>adivinha<span class="brand-light">.nome</span></span>
+      </a>
+      <span class="top-label"><span class="status-dot"></span> DESAFIO DE PALAVRAS</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> TESTE SEU RACIOCÍNIO</div>
+      <h1>Consegue descobrir<br>qual é o <span>nome?</span></h1>
+      <p class="subtitle">Uma letra por vez. Use suas tentativas com sabedoria e descubra a palavra escondida.</p>
+    </section>
+
+    <section class="game-card" aria-label="Área do jogo">
+      <div class="game-meta">
+        <div>
+          <span class="meta-label">CATEGORIA</span>
+          <strong id="category">Nomes</strong>
+        </div>
+        <div class="attempts">
+          <span class="meta-label">TENTATIVAS RESTANTES</span>
+          <strong><span id="attempts">6</span><span class="attempt-total"> / 6</span></strong>
+        </div>
+      </div>
+
+      <div class="word-area">
+        <p class="instruction" id="instruction">A palavra tem <strong id="word-length">5</strong> letras</p>
+        <div class="word" id="word" aria-live="polite"></div>
+      </div>
+
+      <div class="message" id="message" role="status">Escolha uma letra para começar!</div>
+
+      <div class="keyboard" id="keyboard" aria-label="Teclado de letras"></div>
+
+      <div class="game-footer">
+        <span class="hint"><span class="hint-icon">✧</span> Dica: nomes próprios estão no jogo.</span>
+        <button class="new-game" id="new-game" type="button"><span>↻</span> Novo jogo</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Feito para aprender, jogar e evoluir.</span>
+      <span>HTML <b>·</b> CSS <b>·</b> JavaScript</span>
+    </footer>
+  </main>
+</body>
+</html>

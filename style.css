@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #101323;
+  --panel: #191e33;
+  --panel-soft: #202640;
+  --text: #f5f6ff;
+  --muted: #9ba3bd;
+  --purple: #9b8cff;
+  --purple-light: #c1b8ff;
+  --line: rgba(188, 190, 255, .13);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(111, 91, 214, .19), transparent 42%),
+    radial-gradient(circle at 90% 80%, rgba(49, 112, 173, .10), transparent 28%),
+    var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.page {
+  width: min(100% - 40px, 760px);
+  margin: 0 auto;
+  padding: 30px 0 24px;
+}
+
+.topbar, .brand, .game-meta, .game-footer, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font: 700 17px "Space Grotesk", sans-serif;
+  letter-spacing: -.5px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #17152b;
+  background: linear-gradient(135deg, #c4baff, #8978f6);
+  font-size: 21px;
+}
+
+.brand-light { color: var(--purple-light); }
+
+.top-label, .eyebrow, .meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.top-label { color: var(--muted); }
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #69d8a6;
+  box-shadow: 0 0 10px #69d8a6;
+}
+
+.hero {
+  text-align: center;
+  padding: 74px 0 35px;
+}
+
+.eyebrow { color: var(--purple-light); }
+.eyebrow span { margin-right: 5px; }
+
+h1 {
+  margin-top: 15px;
+  font: 700 clamp(36px, 7vw, 55px)/1.08 "Space Grotesk", sans-serif;
+  letter-spacing: -2.5px;
+}
+
+h1 span {
+  color: var(--purple-light);
+  text-shadow: 0 0 35px rgba(155, 140, 255, .3);
+}
+
+.subtitle {
+  max-width: 470px;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.game-card {
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(31, 37, 62, .97), rgba(24, 29, 49, .97));
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .25), inset 0 1px rgba(255,255,255,.035);
+}
+
+.game-meta {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.meta-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #858eaa;
+  font-size: 9px;
+}
+
+.game-meta strong { font-size: 14px; }
+.attempts { text-align: right; }
+#attempts { color: var(--purple-light); font-size: 19px; }
+.attempt-total { color: #7e87a2; font-size: 13px; }
+
+.word-area {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+}
+
+.instruction { color: var(--muted); font-size: 13px; }
+.instruction strong { color: var(--text); }
+
+.word {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.letter-slot {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 52px;
+  border-bottom: 3px solid #8274e7;
+  border-radius: 5px 5px 2px 2px;
+  background: rgba(155, 140, 255, .08);
+  color: var(--text);
+  font: 700 25px "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+
+.letter-slot.revealed { background: rgba(155, 140, 255, .17); }
+.letter-slot.missed { border-color: #f08a9b; color: #f08a9b; }
+
+.message {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 2px 0 17px;
+  padding: 10px;
+  border: 1px solid rgba(155, 140, 255, .12);
+  border-radius: 10px;
+  background: rgba(12, 16, 31, .35);
+  color: #b9c0d7;
+  font-size: 12px;
+  text-align: center;
+}
+
+.message.success { color: #83e2b4; border-color: rgba(105,216,166,.2); }
+.message.error { color: #ff9baa; border-color: rgba(240,138,155,.2); }
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 9px;
+}
+
+.key {
+  min-height: 43px;
+  border: 1px solid rgba(191, 190, 255, .13);
+  border-radius: 9px;
+  background: #272e4b;
+  color: #e6e8f7;
+  font: 600 14px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: transform .15s, background .15s, border-color .15s;
+}
+
+.key:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--purple);
+  background: #343b5e;
+}
+
+.key:focus-visible, .new-game:focus-visible {
+  outline: 2px solid #c1b8ff;
+  outline-offset: 3px;
+}
+
+.key:disabled { cursor: default; opacity: .35; }
+.key.correct { background: rgba(66, 165, 125, .2); border-color: rgba(105,216,166,.4); color: #83e2b4; opacity: 1; }
+.key.wrong { background: rgba(220, 100, 120, .12); border-color: rgba(240,138,155,.2); color: #f08a9b; opacity: .55; }
+
+.game-footer { gap: 12px; margin-top: 24px; }
+.hint { color: #929bb6; font-size: 11px; }
+.hint-icon { color: var(--purple-light); font-size: 16px; margin-right: 4px; }
+
+.new-game {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #b3a7ff, #8978f6);
+  color: #17152b;
+  font: 700 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+.new-game:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.new-game span { margin-right: 5px; font-size: 16px; }
+
+.footer {
+  margin-top: 24px;
+  color: #727b98;
+  font-size: 10px;
+}
+.footer b { color: var(--purple-light); padding: 0 4px; }
+
+@media (max-width: 520px) {
+  .page { width: min(100% - 26px, 760px); padding-top: 20px; }
+  .top-label { font-size: 8px; letter-spacing: 1px; }
+  .hero { padding: 60px 0 28px; }
+  h1 { letter-spacing: -1.8px; }
+  .subtitle { font-size: 13px; }
+  .game-card { padding: 19px 14px; border-radius: 17px; }
+  .keyboard { grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .key { min-height: 40px; border-radius: 7px; }
+  .letter-slot { width: 32px; height: 45px; font-size: 21px; }
+  .word { gap: 6px; }
+  .game-footer { align-items: flex-start; flex-direction: column; }
+  .new-game { align-self: flex-end; }
+  .footer { gap: 8px; align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 360px) {
+  .keyboard { gap: 4px; }
+  .key { min-height: 36px; font-size: 12px; }
+  .letter-slot { width: 27px; }
+}
